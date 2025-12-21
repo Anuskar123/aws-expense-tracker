@@ -6,7 +6,7 @@
 // Configuration
 const CONFIG = {
     // Update this with your API endpoint
-    API_URL: 'http://localhost:3000/api',
+    API_URL: 'https://pomm3yape7.execute-api.us-east-1.amazonaws.com/prod',
     // Update this with your API key
     API_KEY: 'expense-tracker-demo-key-2025'
 };
@@ -214,25 +214,51 @@ async function handleFormSubmit(e) {
         
         if (editingExpenseId) {
             // Update existing expense
-            await apiCall(`/expenses/${editingExpenseId}`, {
+            const response = await apiCall(`/expenses/${editingExpenseId}`, {
                 method: 'PUT',
                 body: JSON.stringify(expenseData)
             });
             
+            // Update in local state
+            const index = expenses.findIndex(e => e.id === editingExpenseId);
+            if (index !== -1) {
+                expenses[index] = {
+                    ...expenses[index],
+                    ...expenseData,
+                    updated_at: new Date().toISOString()
+                };
+            }
+            
             showSuccess('Expense updated successfully! ✅');
         } else {
             // Create new expense
-            await apiCall('/expenses', {
+            const response = await apiCall('/expenses', {
                 method: 'POST',
                 body: JSON.stringify(expenseData)
             });
             
+            // Add to local state
+            const newExpense = {
+                id: response.data?.id || Date.now(),
+                ...expenseData,
+                created_at: new Date().toISOString()
+            };
+            expenses.unshift(newExpense); // Add to beginning
+            
             showSuccess('Expense added successfully! ✅');
         }
         
-        // Reset form and reload
+        // Re-render and update summary
+        renderExpenses();
+        const summary = {
+            total_expenses: expenses.length,
+            total_amount: expenses.reduce((sum, exp) => sum + parseFloat(exp.amount), 0),
+            categories: [...new Set(expenses.map(exp => exp.category))]
+        };
+        updateSummary(summary);
+        
+        // Reset form
         resetForm();
-        loadExpenses(elements.filterCategory.value);
         
     } catch (error) {
         showError(error.message || 'Failed to save expense');
@@ -275,7 +301,18 @@ async function deleteExpense(id) {
     try {
         await apiCall(`/expenses/${id}`, { method: 'DELETE' });
         showSuccess('Expense deleted successfully! ✅');
-        loadExpenses(elements.filterCategory.value);
+        
+        // Remove from local state instead of reloading from API
+        expenses = expenses.filter(exp => exp.id !== id);
+        renderExpenses();
+        
+        // Update summary
+        const summary = {
+            total_expenses: expenses.length,
+            total_amount: expenses.reduce((sum, exp) => sum + parseFloat(exp.amount), 0),
+            categories: [...new Set(expenses.map(exp => exp.category))]
+        };
+        updateSummary(summary);
     } catch (error) {
         showError('Failed to delete expense');
     }

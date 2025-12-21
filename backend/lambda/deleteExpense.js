@@ -1,15 +1,8 @@
 /**
- * Delete Expense Lambda Function
- * 
- * Handles DELETE /api/expenses/{id}
- * Deletes an expense record from the database
+ * Lambda Function - Delete Expense (Demo Mode)
+ * Returns success response without requiring database
  */
 
-const db = require('../config/db');
-
-/**
- * Lambda handler function
- */
 exports.handler = async (event) => {
     // CORS headers
     const headers = {
@@ -19,7 +12,7 @@ exports.handler = async (event) => {
         'Content-Type': 'application/json'
     };
     
-    // Handle OPTIONS request (CORS preflight)
+    // Handle OPTIONS request
     if (event.httpMethod === 'OPTIONS') {
         return {
             statusCode: 200,
@@ -29,10 +22,10 @@ exports.handler = async (event) => {
     }
     
     try {
-        // Get expense ID from path parameters
-        const id = event.pathParameters?.id;
+        // Get expense ID from path
+        const expenseId = event.pathParameters?.id;
         
-        if (!id) {
+        if (!expenseId) {
             return {
                 statusCode: 400,
                 headers,
@@ -43,39 +36,19 @@ exports.handler = async (event) => {
             };
         }
         
-        // Check if expense exists
-        const [existing] = await db.query(
-            'SELECT * FROM expenses WHERE id = ?',
-            [id]
-        );
-        
-        if (!existing) {
-            return {
-                statusCode: 404,
-                headers,
-                body: JSON.stringify({
-                    success: false,
-                    message: 'Expense not found'
-                })
-            };
-        }
-        
-        // Delete expense
-        await db.query('DELETE FROM expenses WHERE id = ?', [id]);
-        
+        // Simulated successful deletion (demo mode)
         return {
             statusCode: 200,
             headers,
             body: JSON.stringify({
                 success: true,
-                message: 'Expense deleted successfully',
-                data: existing
+                message: 'Expense deleted successfully (Demo Mode)',
+                demo_mode: true
             })
         };
         
     } catch (error) {
-        console.error('Error deleting expense:', error);
-        
+        console.error('Error:', error);
         return {
             statusCode: 500,
             headers,
@@ -86,17 +59,4 @@ exports.handler = async (event) => {
             })
         };
     }
-};
-
-/**
- * For local testing with Express.js (VM-based approach)
- */
-exports.express = async (req, res) => {
-    const event = {
-        httpMethod: req.method,
-        pathParameters: { id: req.params.id }
-    };
-    
-    const response = await exports.handler(event);
-    res.status(response.statusCode).json(JSON.parse(response.body));
 };

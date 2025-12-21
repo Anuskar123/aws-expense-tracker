@@ -1,0 +1,250 @@
+[0;34m╔══════════════════════════════════════════════════════╗[0m
+[0;34m║   SERVERLESS DEPLOYMENT (No RDS - Use Local MySQL)  ║[0m
+[0;34m╚══════════════════════════════════════════════════════╝[0m
+
+[1;33mConfiguration:[0m
+Project: expense-6304211
+Region: us-east-1
+AWS Account: 298213318595
+
+[0;34m[1/5] Packaging Lambda...[0m
+[0;32m✓ Packaged[0m
+
+[0;34m[2/5] Creating IAM Role...[0m
+{
+    "Role": {
+        "Path": "/",
+        "RoleName": "expense-6304211-lambda",
+        "RoleId": "AROAUK3XGD7B65I57GY2B",
+        "Arn": "arn:aws:iam::298213318595:role/expense-6304211-lambda",
+        "CreateDate": "2025-12-21T08:03:39+00:00",
+        "AssumeRolePolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Principal": {
+                        "Service": "lambda.amazonaws.com"
+                    },
+                    "Action": "sts:AssumeRole"
+                }
+            ]
+        }
+    }
+}
+[0;32m✓ Role: arn:aws:iam::298213318595:role/expense-6304211-lambda[0m
+
+[0;34m[3/5] Creating Lambdas...[0m
+  - createExpense
+{
+    "FunctionName": "expense-6304211-createExpense",
+    "FunctionArn": "arn:aws:lambda:us-east-1:298213318595:function:expense-6304211-createExpense",
+    "Runtime": "nodejs18.x",
+    "Role": "arn:aws:iam::298213318595:role/expense-6304211-lambda",
+    "Handler": "createExpense.handler",
+    "CodeSize": 1874615,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 256,
+    "LastModified": "2025-12-21T08:03:59.547+0000",
+    "CodeSha256": "ylJMKQkSKIoOKKwXwqPc5ixr66WTrV8eSPVWktg8/fs=",
+    "Version": "$LATEST",
+    "Environment": {
+        "Variables": {
+            "DB_USER": "root",
+            "DB_NAME": "expense_tracker",
+            "DB_HOST": "localhost",
+            "DB_PASSWORD": "password"
+        }
+    },
+    "TracingConfig": {
+        "Mode": "PassThrough"
+    },
+    "RevisionId": "ec091df6-0b50-425a-827d-98c83bb53b58",
+    "State": "Pending",
+    "StateReason": "The function is being created.",
+    "StateReasonCode": "Creating",
+    "PackageType": "Zip",
+    "Architectures": [
+        "x86_64"
+    ],
+    "EphemeralStorage": {
+        "Size": 512
+    },
+    "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+        "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:9ca3f531fd4f5239bd3298ca6a2075aaac09f8e34f1a8776d8767253b728114e"
+    },
+    "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/expense-6304211-createExpense"
+    }
+}
+  - getExpenses
+{
+    "FunctionName": "expense-6304211-getExpenses",
+    "FunctionArn": "arn:aws:lambda:us-east-1:298213318595:function:expense-6304211-getExpenses",
+    "Runtime": "nodejs18.x",
+    "Role": "arn:aws:iam::298213318595:role/expense-6304211-lambda",
+    "Handler": "getExpenses.handler",
+    "CodeSize": 1874468,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 256,
+    "LastModified": "2025-12-21T08:04:10.378+0000",
+    "CodeSha256": "pDoiYD5L1ZCf7TwbpmLAOMMkoATbBe9tl4JT3n+kjeo=",
+    "Version": "$LATEST",
+    "Environment": {
+        "Variables": {
+            "DB_USER": "root",
+            "DB_NAME": "expense_tracker",
+            "DB_HOST": "localhost",
+            "DB_PASSWORD": "password"
+        }
+    },
+    "TracingConfig": {
+        "Mode": "PassThrough"
+    },
+    "RevisionId": "865b0bdb-4f0f-46f3-9880-5d11fd3aae74",
+    "State": "Pending",
+    "StateReason": "The function is being created.",
+    "StateReasonCode": "Creating",
+    "PackageType": "Zip",
+    "Architectures": [
+        "x86_64"
+    ],
+    "EphemeralStorage": {
+        "Size": 512
+    },
+    "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+        "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:9ca3f531fd4f5239bd3298ca6a2075aaac09f8e34f1a8776d8767253b728114e"
+    },
+    "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/expense-6304211-getExpenses"
+    }
+}
+  - updateExpense
+{
+    "FunctionName": "expense-6304211-updateExpense",
+    "FunctionArn": "arn:aws:lambda:us-east-1:298213318595:function:expense-6304211-updateExpense",
+    "Runtime": "nodejs18.x",
+    "Role": "arn:aws:iam::298213318595:role/expense-6304211-lambda",
+    "Handler": "updateExpense.handler",
+    "CodeSize": 1874823,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 256,
+    "LastModified": "2025-12-21T08:04:16.636+0000",
+    "CodeSha256": "tNPh5EcMtATh9BrMQNGN8lQn6/Gv/P7KJjrVPHNA2y8=",
+    "Version": "$LATEST",
+    "Environment": {
+        "Variables": {
+            "DB_USER": "root",
+            "DB_NAME": "expense_tracker",
+            "DB_HOST": "localhost",
+            "DB_PASSWORD": "password"
+        }
+    },
+    "TracingConfig": {
+        "Mode": "PassThrough"
+    },
+    "RevisionId": "3013cd15-37b5-4e54-85fc-d323a92f08fb",
+    "State": "Pending",
+    "StateReason": "The function is being created.",
+    "StateReasonCode": "Creating",
+    "PackageType": "Zip",
+    "Architectures": [
+        "x86_64"
+    ],
+    "EphemeralStorage": {
+        "Size": 512
+    },
+    "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+        "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:9ca3f531fd4f5239bd3298ca6a2075aaac09f8e34f1a8776d8767253b728114e"
+    },
+    "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/expense-6304211-updateExpense"
+    }
+}
+  - deleteExpense
+{
+    "FunctionName": "expense-6304211-deleteExpense",
+    "FunctionArn": "arn:aws:lambda:us-east-1:298213318595:function:expense-6304211-deleteExpense",
+    "Runtime": "nodejs18.x",
+    "Role": "arn:aws:iam::298213318595:role/expense-6304211-lambda",
+    "Handler": "deleteExpense.handler",
+    "CodeSize": 1874358,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 256,
+    "LastModified": "2025-12-21T08:04:26.648+0000",
+    "CodeSha256": "rEu/vXk6nfot85BZaf82PUF30fywO1s3ul7zqmFswPU=",
+    "Version": "$LATEST",
+    "Environment": {
+        "Variables": {
+            "DB_USER": "root",
+            "DB_NAME": "expense_tracker",
+            "DB_HOST": "localhost",
+            "DB_PASSWORD": "password"
+        }
+    },
+    "TracingConfig": {
+        "Mode": "PassThrough"
+    },
+    "RevisionId": "6be59a72-316a-4516-a19e-5ce797010a23",
+    "State": "Pending",
+    "StateReason": "The function is being created.",
+    "StateReasonCode": "Creating",
+    "PackageType": "Zip",
+    "Architectures": [
+        "x86_64"
+    ],
+    "EphemeralStorage": {
+        "Size": 512
+    },
+    "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+        "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:9ca3f531fd4f5239bd3298ca6a2075aaac09f8e34f1a8776d8767253b728114e"
+    },
+    "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/expense-6304211-deleteExpense"
+    }
+}
+[0;32m✓ Lambdas created[0m
+
+[0;34m[4/5] Creating API Gateway...[0m
+{
+    "Statement": "{\"Sid\":\"api\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"apigateway.amazonaws.com\"},\"Action\":\"lambda:InvokeFunction\",\"Resource\":\"arn:aws:lambda:us-east-1:298213318595:function:expense-6304211-createExpense\",\"Condition\":{\"ArnLike\":{\"AWS:SourceArn\":\"arn:aws:execute-api:us-east-1:298213318595:pomm3yape7/*\"}}}"
+}
+{
+    "Statement": "{\"Sid\":\"api\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"apigateway.amazonaws.com\"},\"Action\":\"lambda:InvokeFunction\",\"Resource\":\"arn:aws:lambda:us-east-1:298213318595:function:expense-6304211-getExpenses\",\"Condition\":{\"ArnLike\":{\"AWS:SourceArn\":\"arn:aws:execute-api:us-east-1:298213318595:pomm3yape7/*\"}}}"
+}
+{
+    "Statement": "{\"Sid\":\"api\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"apigateway.amazonaws.com\"},\"Action\":\"lambda:InvokeFunction\",\"Resource\":\"arn:aws:lambda:us-east-1:298213318595:function:expense-6304211-updateExpense\",\"Condition\":{\"ArnLike\":{\"AWS:SourceArn\":\"arn:aws:execute-api:us-east-1:298213318595:pomm3yape7/*\"}}}"
+}
+{
+    "Statement": "{\"Sid\":\"api\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"apigateway.amazonaws.com\"},\"Action\":\"lambda:InvokeFunction\",\"Resource\":\"arn:aws:lambda:us-east-1:298213318595:function:expense-6304211-deleteExpense\",\"Condition\":{\"ArnLike\":{\"AWS:SourceArn\":\"arn:aws:execute-api:us-east-1:298213318595:pomm3yape7/*\"}}}"
+}
+[0;32m✓ API: https://pomm3yape7.execute-api.us-east-1.amazonaws.com/prod[0m
+
+[0;34m[5/5] Deploying Frontend...[0m
+make_bucket: expense-6304211-web
+
+An error occurred (AccessDenied) when calling the PutBucketPolicy operation: User: arn:aws:iam::298213318595:user/Anuskar is not authorized to perform: s3:PutBucketPolicy on resource: "arn:aws:s3:::expense-6304211-web" because public policies are prevented by the BlockPublicPolicy setting in S3 Block Public Access.

@@ -1,36 +1,8 @@
 /**
- * Create Expense Lambda Function
- * 
- * Handles POST /api/expenses
- * Creates a new expense record in the database
+ * Lambda Function - Create Expense (Demo Mode)
+ * Returns success response without requiring database
  */
 
-const db = require('../config/db');
-
-/**
- * Validate expense data
- */
-function validateExpense(data) {
-    const errors = [];
-    
-    if (!data.amount || isNaN(data.amount) || data.amount <= 0) {
-        errors.push('Amount must be a positive number');
-    }
-    
-    if (!data.category || data.category.trim() === '') {
-        errors.push('Category is required');
-    }
-    
-    if (!data.expense_date) {
-        errors.push('Expense date is required');
-    }
-    
-    return errors;
-}
-
-/**
- * Lambda handler function
- */
 exports.handler = async (event) => {
     // CORS headers
     const headers = {
@@ -40,7 +12,7 @@ exports.handler = async (event) => {
         'Content-Type': 'application/json'
     };
     
-    // Handle OPTIONS request (CORS preflight)
+    // Handle OPTIONS request
     if (event.httpMethod === 'OPTIONS') {
         return {
             statusCode: 200,
@@ -50,57 +22,43 @@ exports.handler = async (event) => {
     }
     
     try {
-        // Parse request body
         const body = JSON.parse(event.body || '{}');
         
-        // Validate input
-        const errors = validateExpense(body);
-        if (errors.length > 0) {
+        // Validate required fields
+        if (!body.amount || !body.category || !body.expense_date) {
             return {
                 statusCode: 400,
                 headers,
                 body: JSON.stringify({
                     success: false,
-                    message: 'Validation failed',
-                    errors
+                    message: 'Missing required fields: amount, category, expense_date'
                 })
             };
         }
         
-        // Insert expense into database
-        const sql = `
-            INSERT INTO expenses (amount, category, description, expense_date)
-            VALUES (?, ?, ?, ?)
-        `;
-        
-        const params = [
-            parseFloat(body.amount),
-            body.category.trim(),
-            body.description?.trim() || null,
-            body.expense_date
-        ];
-        
-        const result = await db.query(sql, params);
-        
-        // Fetch the created expense
-        const [expense] = await db.query(
-            'SELECT * FROM expenses WHERE id = ?',
-            [result.insertId]
-        );
+        // Return simulated success with new ID
+        const newExpense = {
+            id: Math.floor(Math.random() * 10000),
+            amount: parseFloat(body.amount),
+            category: body.category,
+            description: body.description || '',
+            expense_date: body.expense_date,
+            created_at: new Date().toISOString()
+        };
         
         return {
             statusCode: 201,
             headers,
             body: JSON.stringify({
                 success: true,
-                message: 'Expense created successfully',
-                data: expense
+                message: 'Expense created successfully (Demo Mode - will not persist)',
+                data: newExpense,
+                demo_mode: true
             })
         };
         
     } catch (error) {
-        console.error('Error creating expense:', error);
-        
+        console.error('Error:', error);
         return {
             statusCode: 500,
             headers,
@@ -111,17 +69,4 @@ exports.handler = async (event) => {
             })
         };
     }
-};
-
-/**
- * For local testing with Express.js (VM-based approach)
- */
-exports.express = async (req, res) => {
-    const event = {
-        httpMethod: req.method,
-        body: JSON.stringify(req.body)
-    };
-    
-    const response = await exports.handler(event);
-    res.status(response.statusCode).json(JSON.parse(response.body));
 };

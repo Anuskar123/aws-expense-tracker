@@ -1,0 +1,43 @@
+[0;34m╔══════════════════════════════════════════════════════╗[0m
+[0;34m║   AUTOMATED SERVERLESS DEPLOYMENT - AWS CLI         ║[0m
+[0;34m╚══════════════════════════════════════════════════════╝[0m
+
+[1;33mConfiguration:[0m
+Project: expense-tracker-1766304091
+Region: us-east-1
+AWS Account: 298213318595
+
+[0;34m[1/7] Packaging Lambda Functions...[0m
+[0;32m✓ Lambda packages created[0m
+
+[0;34m[2/7] Creating IAM Role...[0m
+{
+    "Role": {
+        "Path": "/",
+        "RoleName": "expense-tracker-1766304091-lambda",
+        "RoleId": "AROAUK3XGD7BYOYNCR34A",
+        "Arn": "arn:aws:iam::298213318595:role/expense-tracker-1766304091-lambda",
+        "CreateDate": "2025-12-21T08:01:39+00:00",
+        "AssumeRolePolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Principal": {
+                        "Service": "lambda.amazonaws.com"
+                    },
+                    "Action": "sts:AssumeRole"
+                }
+            ]
+        }
+    }
+}
+[0;32m✓ IAM Role: arn:aws:iam::298213318595:role/expense-tracker-1766304091-lambda[0m
+
+[0;34m[3/7] Creating RDS MySQL Database...[0m
+Subnet group exists
+Creating RDS instance (this takes 5-10 minutes)...
+DB instance exists
+Waiting for RDS to become available...
+
+Waiter DBInstanceAvailable failed: An error occurred (DBInstanceNotFound): DBInstance expense-tracker-1766304091-db not found.
